@@ -26,7 +26,5 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - name: Ensure required Android SDK packages are installed
-        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
       - name: Run Gradle checks
         run: ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
