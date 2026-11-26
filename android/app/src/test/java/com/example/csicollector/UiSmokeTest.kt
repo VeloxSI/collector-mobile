@@ -14,7 +14,9 @@ import android.widget.LinearLayout
 import androidx.camera.video.Recorder
 import androidx.camera.video.VideoCapture
 import org.junit.Assert.*
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
@@ -24,7 +26,6 @@ import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.annotation.LooperMode
-import java.io.File
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
@@ -35,6 +36,9 @@ import kotlin.math.pow
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @LooperMode(LooperMode.Mode.PAUSED)
 class UiSmokeTest {
+    @get:Rule
+    val previewFiles = TemporaryFolder()
+
     @Test
     @Config(qualifiers = "w393dp-h786dp-port-notnight-mdpi")
     fun portraitMaterialUiCreatesWithVisibleCaptureControls() {
@@ -224,10 +228,13 @@ class UiSmokeTest {
     private fun render(root: View, name: String) {
         val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
         root.draw(Canvas(bitmap))
-        File("/private/tmp/csi-ui-$name.png").outputStream().use {
-            assertTrue("Native UI preview must encode", bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+        try {
+            previewFiles.newFile("csi-ui-$name.png").outputStream().use {
+                assertTrue("Native UI preview must encode", bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+            }
+        } finally {
+            bitmap.recycle()
         }
-        bitmap.recycle()
     }
 
     private fun contrast(first: Int, second: Int): Double {
