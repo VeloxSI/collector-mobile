@@ -1,0 +1,24 @@
+<resources>
+    <style name="Theme.CsiCollector" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/csi_accent</item>
+        <item name="colorOnPrimary">@color/csi_on_accent</item>
+        <item name="colorSecondary">@color/csi_accent</item>
+        <item name="colorOnSecondary">@color/csi_on_accent</item>
+        <item name="colorSurface">@color/csi_surface</item>
+        <item name="colorOnSurface">@color/csi_ink</item>
+        <item name="colorOnSurfaceVariant">@color/csi_muted</item>
+        <item name="colorOutline">@color/csi_border</item>
+        <item name="colorError">@color/csi_danger</item>
+        <item name="android:colorBackground">@color/csi_canvas</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="shapeAppearanceSmallComponent">@style/Shape.Csi.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/Shape.Csi.Medium</item>
+    </style>
+    <style name="Shape.Csi.Small" parent="ShapeAppearance.Material3.Corner.Small">
+        <item name="cornerSize">12dp</item>
+    </style>
+    <style name="Shape.Csi.Medium" parent="ShapeAppearance.Material3.Corner.Medium">
+        <item name="cornerSize">16dp</item>
+    </style>
+</resources>

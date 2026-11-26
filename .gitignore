@@ -1,0 +1,36 @@
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Android/Gradle local configuration and build outputs
+.gradle/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+build/
+local.properties
+*.apk
+*.aab
+*.ap_
+
+# Local credentials and signing materials
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+
+# Research captures and exports
+/captures/
+/recordings/
+/exports/
+*.csv
+*.mp4

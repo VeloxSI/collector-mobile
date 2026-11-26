@@ -1,0 +1,10 @@
+<resources>
+    <color name="csi_canvas">#EEF2F4</color>
+    <color name="csi_surface">#FAFCFD</color>
+    <color name="csi_ink">#203039</color>
+    <color name="csi_muted">#51616B</color>
+    <color name="csi_accent">#176B65</color>
+    <color name="csi_on_accent">#F3FAF8</color>
+    <color name="csi_border">#CCD7DC</color>
+    <color name="csi_danger">#A83232</color>
+</resources>
